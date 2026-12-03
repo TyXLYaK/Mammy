@@ -101,7 +101,7 @@ export function ContrastivePairEngine({
           type="button"
           disabled={selectedOption === null}
           onClick={handleCheck}
-          className="tactile-btn px-5 py-2.5 rounded-xl bg-[#BE123C] border-2 border-[#881337] border-b-4 text-white text-sm font-bold hover:bg-[#9F1239] disabled:opacity-45 inline-flex items-center gap-2 cursor-pointer"
+          className="tactile-btn px-5 py-2.5 rounded-xl bg-[#E11D48] border-2 border-[#9F1239] border-b-4 text-white text-sm font-bold hover:bg-[#BE123C] disabled:opacity-45 inline-flex items-center gap-2 cursor-pointer"
         >
           <CheckCircle2 className="w-4 h-4" />
           <span>Праверыць адказ</span>
@@ -156,17 +156,17 @@ export function PhraseForgeEngine({
   return (
     <div className="space-y-6">
       {/* Цель фразы на русском + ошибка Кеши (если есть) */}
-      <div className="p-4 rounded-2xl bg-[#FFF8EB] border-2 border-[#FDE68A] space-y-3">
+      <div className="p-4 rounded-2xl bg-[#FFF6E5] border-2 border-[#FDE68A] space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="space-y-0.5">
-            <span className="text-xs font-extrabold text-amber-900 block">
+            <span className="text-xs font-extrabold text-[#9A3412] block">
               Что нужно сказать по-английски:
             </span>
-            <p className="font-display text-lg font-extrabold text-[#1C2536]">
+            <p className="font-display text-lg font-extrabold text-[#2B2433]">
               «{exercise.targetMeaningRu}»
             </p>
           </div>
-          <span className="text-xs font-semibold text-amber-900 bg-white px-3 py-1.5 rounded-xl border border-[#FDE68A]">
+          <span className="text-xs font-semibold text-[#9A3412] bg-white px-3 py-1.5 rounded-xl border border-[#FDE68A]">
             Порядок: {exercise.slotGuide}
           </span>
         </div>
@@ -175,10 +175,10 @@ export function PhraseForgeEngine({
           <div className="pt-3 border-t border-[#FDE68A] flex items-center gap-3">
             <HeroAvatar hero={HEROES.kesha} size="sm" />
             <div>
-              <span className="text-xs font-bold text-rose-800 block">
+              <span className="text-xs font-bold text-[#BE123C] block">
                 Вот так ошибся Кеша (исправь эту фразу):
               </span>
-              <p className="font-mono text-sm font-bold text-rose-800 line-through decoration-rose-500">
+              <p className="font-mono text-sm font-bold text-[#BE123C] line-through decoration-rose-500">
                 {exercise.keshaBrokenSentence}
               </p>
             </div>
@@ -186,8 +186,8 @@ export function PhraseForgeEngine({
         )}
       </div>
 
-      <div className="p-5 rounded-2xl bg-[#FAF8F4] border-2 border-[#E6DFD3] space-y-4">
-        <span className="text-xs font-extrabold text-slate-700 block">
+      <div className="p-5 rounded-2xl bg-[#FCF8F0] border-2 border-[#EAE1D2] space-y-4">
+        <span className="text-xs font-extrabold text-[#4E4657] block">
           Нажимай на слова по порядку (2 лишние карточки с ошибками оставь внизу!):
         </span>
 
@@ -200,7 +200,7 @@ export function PhraseForgeEngine({
                   key={`${tokenIdx}-${slotIdx}`}
                   type="button"
                   onClick={() => toggleToken(tokenIdx)}
-                  className="tactile-btn px-3.5 py-2 rounded-xl bg-[#D97706] border-2 border-[#92400E] border-b-4 text-white text-sm font-bold hover:bg-[#B45309] cursor-pointer"
+                  className="tactile-btn px-3.5 py-2 rounded-xl bg-[#EA580C] border-2 border-[#9A3412] border-b-4 text-white text-sm font-bold hover:bg-[#C2410C] cursor-pointer"
                 >
                   {exercise.wordBank[tokenIdx]}
                 </button>
@@ -209,7 +209,7 @@ export function PhraseForgeEngine({
             return (
               <span
                 key={`empty-${slotIdx}`}
-                className="px-3.5 py-2 rounded-xl border-2 border-dashed border-[#FCD34D] bg-[#FFFBEB] text-xs font-mono font-bold text-amber-700"
+                className="px-3.5 py-2 rounded-xl border-2 border-dashed border-[#FDBA74] bg-[#FFFBEB] text-xs font-mono font-bold text-[#C2410C]"
               >
                 {slotIdx + 1}
               </span>
@@ -228,8 +228,8 @@ export function PhraseForgeEngine({
                 onClick={() => toggleToken(idx)}
                 className={`tactile-btn px-4 py-2.5 rounded-xl border-2 border-b-4 text-sm font-bold transition-colors ${
                   used
-                    ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-default'
-                    : 'bg-white text-[#1C2536] border-[#E6DFD3] hover:border-[#D97706] hover:bg-[#FFF8EB] cursor-pointer'
+                    ? 'bg-[#F3ECE0] text-[#9E95A8] border-[#E4DBCC] cursor-default'
+                    : 'bg-white text-[#2B2433] border-[#EAE1D2] hover:border-[#EA580C] hover:bg-[#FFF6E5] cursor-pointer'
                 }`}
               >
                 {token}
@@ -239,11 +239,6 @@ export function PhraseForgeEngine({
         </div>
       </div>
 
-      <div className="p-3.5 rounded-2xl bg-[#FFF8EB] border border-[#FDE68A] text-xs font-medium text-amber-950">
-        <strong className="font-extrabold">Памятка по правилу: </strong>
-        {exercise.phoneticHint}
-      </div>
-
       <div className="flex items-center justify-between gap-4">
         <button
           type="button"
@@ -251,7 +246,7 @@ export function PhraseForgeEngine({
             setChosenIndices([]);
             setChecked(null);
           }}
-          className="tactile-btn px-4 py-2.5 rounded-xl border-2 border-[#E6DFD3] border-b-4 bg-white text-slate-700 text-sm font-bold hover:bg-[#FAF8F4] inline-flex items-center gap-1.5 cursor-pointer"
+          className="tactile-btn px-4 py-2.5 rounded-xl border-2 border-[#EAE1D2] border-b-4 bg-white text-[#4E4657] text-sm font-bold hover:bg-[#FCF8F0] inline-flex items-center gap-1.5 cursor-pointer"
         >
           <RotateCcw className="w-4 h-4" />
           <span>Сбросить</span>
@@ -261,7 +256,7 @@ export function PhraseForgeEngine({
           type="button"
           disabled={chosenIndices.length === 0}
           onClick={handleCheck}
-          className="tactile-btn px-5 py-2.5 rounded-xl bg-[#D97706] border-2 border-[#92400E] border-b-4 text-white text-sm font-bold hover:bg-[#B45309] disabled:opacity-45 inline-flex items-center gap-2 cursor-pointer"
+          className="tactile-btn px-5 py-2.5 rounded-xl bg-[#EA580C] border-2 border-[#9A3412] border-b-4 text-white text-sm font-bold hover:bg-[#C2410C] disabled:opacity-45 inline-flex items-center gap-2 cursor-pointer"
         >
           <CheckCircle2 className="w-4 h-4" />
           <span>Проверить фразу</span>
@@ -282,7 +277,7 @@ export function PhraseForgeEngine({
           <p className="mt-1">
             {checked
               ? exercise.explanation
-              : 'Сверь свою фразу с русским заданием сверху и проверь памятку по правилу. Помни: среди плиток есть 2 лишние с ошибками!'}
+              : 'Сверь свою фразу с русским заданием сверху. Если хочешь подсказку по правилу — нажми «Нужна подсказка?»!'}
           </p>
         </div>
       )}
@@ -334,36 +329,19 @@ export function PhonicsHousesEngine({
 
   return (
     <div className="space-y-6">
-      {/* Активная карточка слова для сортировки */}
-      <div className="p-6 rounded-2xl bg-[#FFF8EB] border-2 border-[#FDE68A] text-center space-y-4">
+      {/* Активная карточка слова для сортировки — без цветовых спойлеров на буквах до проверки */}
+      <div className="p-6 rounded-2xl bg-[#FFF6E5] border-2 border-[#FDE68A] text-center space-y-4">
         {currentCard ? (
           <>
-            <span className="text-xs font-extrabold text-amber-900 block">
+            <span className="text-xs font-extrabold text-[#9A3412] block">
               Слово {exercise.words.length - remainingWords.length + 1} из{' '}
               {exercise.words.length} · В какой домик поселим?
             </span>
             <div className="inline-flex flex-col items-center px-8 py-4 rounded-2xl bg-white border-2 border-[#FDE68A]">
-              <span className="font-display text-3xl font-extrabold text-[#1C2536] tracking-wider">
-                {currentCard.word.split('').map((ch, i) => {
-                  const isSilentE = ch === 'e' && i === currentCard.word.length - 1;
-                  const isCenterA = ch === 'a';
-                  return (
-                    <span
-                      key={i}
-                      className={
-                        isSilentE
-                          ? 'text-[#D97706] underline decoration-2 underline-offset-4'
-                          : isCenterA
-                          ? 'text-[#0284C7]'
-                          : ''
-                      }
-                    >
-                      {ch}
-                    </span>
-                  );
-                })}
+              <span className="font-display text-3xl font-extrabold text-[#2B2433] tracking-wider">
+                {currentCard.word}
               </span>
-              <span className="text-xs font-semibold text-slate-500 mt-1">
+              <span className="text-xs font-semibold text-[#6E6578] mt-1">
                 ({currentCard.translation})
               </span>
             </div>
@@ -373,19 +351,19 @@ export function PhonicsHousesEngine({
                 onClick={() => dropIntoHouse('A')}
                 className="tactile-btn px-5 py-3 rounded-2xl bg-[#0284C7] border-2 border-[#075985] border-b-4 text-white text-sm font-bold hover:bg-[#0369A1] cursor-pointer"
               >
-                Домик {exercise.houseA.soundTag} · без «e»
+                Домик {exercise.houseA.soundTag} · закрытая дверь
               </button>
               <button
                 type="button"
                 onClick={() => dropIntoHouse('B')}
-                className="tactile-btn px-5 py-3 rounded-2xl bg-[#D97706] border-2 border-[#92400E] border-b-4 text-white text-sm font-bold hover:bg-[#B45309] cursor-pointer"
+                className="tactile-btn px-5 py-3 rounded-2xl bg-[#EA580C] border-2 border-[#9A3412] border-b-4 text-white text-sm font-bold hover:bg-[#C2410C] cursor-pointer"
               >
-                Домик {exercise.houseB.soundTag} · с немой «e»
+                Домик {exercise.houseB.soundTag} · открытая дверь с «e»
               </button>
             </div>
           </>
         ) : (
-          <p className="text-sm font-extrabold text-amber-950">
+          <p className="text-sm font-extrabold text-[#7C2D12]">
             Все {exercise.words.length} слов расселены по домикам! Нажми на любое слово в домике,
             если хочешь переселить его.
           </p>
@@ -394,7 +372,7 @@ export function PhonicsHousesEngine({
 
       {/* Два домика чтения с иллюстрациями */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="p-5 rounded-3xl bg-[#EFF8FF] border-2 border-[#BAE6FD] space-y-3">
+        <div className="p-5 rounded-3xl bg-[#E8F6FF] border-2 border-[#BAE6FD] space-y-3">
           <div className="flex items-start gap-3">
             <svg viewBox="0 0 56 56" className="w-12 h-12 shrink-0" aria-hidden="true">
               <polygon points="6,26 28,8 50,26" fill="#0284C7" />
@@ -403,8 +381,8 @@ export function PhonicsHousesEngine({
               <circle cx="31" cy="42" r="1.5" fill="#FFFFFF" />
             </svg>
             <div>
-              <h4 className="text-sm font-extrabold text-sky-950">{exercise.houseA.label}</h4>
-              <p className="text-xs text-sky-800 mt-0.5">{exercise.houseA.ruleHint}</p>
+              <h4 className="text-sm font-extrabold text-[#0C4A6E]">{exercise.houseA.label}</h4>
+              <p className="text-xs text-[#0369A1] mt-0.5">{exercise.houseA.ruleHint}</p>
             </div>
           </div>
           <div className="flex flex-wrap gap-2 min-h-10 pt-1">
@@ -416,7 +394,7 @@ export function PhonicsHousesEngine({
                   type="button"
                   onClick={() => removeFromHouse(w.id)}
                   title="Нажми, чтобы вернуть слово"
-                  className="px-3.5 py-1.5 rounded-xl bg-white border-2 border-[#BAE6FD] text-sm font-bold text-[#1C2536] hover:bg-sky-50 cursor-pointer"
+                  className="px-3.5 py-1.5 rounded-xl bg-white border-2 border-[#BAE6FD] text-sm font-bold text-[#2B2433] hover:bg-sky-50 cursor-pointer"
                 >
                   {w.word}
                 </button>
@@ -424,19 +402,19 @@ export function PhonicsHousesEngine({
           </div>
         </div>
 
-        <div className="p-5 rounded-3xl bg-[#FFF8EB] border-2 border-[#FDE68A] space-y-3">
+        <div className="p-5 rounded-3xl bg-[#FFF6E5] border-2 border-[#FDE68A] space-y-3">
           <div className="flex items-start gap-3">
             <svg viewBox="0 0 56 56" className="w-12 h-12 shrink-0" aria-hidden="true">
-              <polygon points="6,26 28,8 50,26" fill="#D97706" />
-              <rect x="11" y="26" width="34" height="24" rx="4" fill="#FFFFFF" stroke="#92400E" strokeWidth="2.5" />
-              <rect x="22" y="33" width="12" height="17" rx="2" fill="#FDE68A" stroke="#D97706" strokeWidth="2" />
-              <text x="28" y="45" textAnchor="middle" fontSize="11" fontWeight="800" fill="#92400E">
+              <polygon points="6,26 28,8 50,26" fill="#EA580C" />
+              <rect x="11" y="26" width="34" height="24" rx="4" fill="#FFFFFF" stroke="#9A3412" strokeWidth="2.5" />
+              <rect x="22" y="33" width="12" height="17" rx="2" fill="#FDE68A" stroke="#EA580C" strokeWidth="2" />
+              <text x="28" y="45" textAnchor="middle" fontSize="11" fontWeight="800" fill="#9A3412">
                 e
               </text>
             </svg>
             <div>
-              <h4 className="text-sm font-extrabold text-amber-950">{exercise.houseB.label}</h4>
-              <p className="text-xs text-amber-900 mt-0.5">{exercise.houseB.ruleHint}</p>
+              <h4 className="text-sm font-extrabold text-[#7C2D12]">{exercise.houseB.label}</h4>
+              <p className="text-xs text-[#9A3412] mt-0.5">{exercise.houseB.ruleHint}</p>
             </div>
           </div>
           <div className="flex flex-wrap gap-2 min-h-10 pt-1">
@@ -448,9 +426,16 @@ export function PhonicsHousesEngine({
                   type="button"
                   onClick={() => removeFromHouse(w.id)}
                   title="Нажми, чтобы вернуть слово"
-                  className="px-3.5 py-1.5 rounded-xl bg-white border-2 border-[#FDE68A] text-sm font-bold text-[#1C2536] hover:bg-amber-50 cursor-pointer"
+                  className="px-3.5 py-1.5 rounded-xl bg-white border-2 border-[#FDE68A] text-sm font-bold text-[#2B2433] hover:bg-amber-50 cursor-pointer"
                 >
-                  {w.word}
+                  {checked && w.word.endsWith('e') ? (
+                    <>
+                      {w.word.slice(0, -1)}
+                      <span className="text-[#EA580C] underline">e</span>
+                    </>
+                  ) : (
+                    w.word
+                  )}
                 </button>
               ))}
           </div>
@@ -458,8 +443,8 @@ export function PhonicsHousesEngine({
       </div>
 
       {/* Шаг 2: вывод */}
-      <div className="space-y-2.5 pt-2 border-t-2 border-[#F3EFE6]">
-        <p className="text-sm font-extrabold text-[#1C2536]">
+      <div className="space-y-2.5 pt-2 border-t-2 border-[#F3ECE0]">
+        <p className="text-sm font-extrabold text-[#2B2433]">
           Шаг 2. {exercise.ruleQuestion}
         </p>
         <div className="space-y-2">
@@ -473,8 +458,8 @@ export function PhonicsHousesEngine({
               }}
               className={`tactile-btn w-full text-left px-4 py-3.5 rounded-2xl border-2 border-b-4 text-sm transition-colors cursor-pointer ${
                 selectedRule === idx
-                  ? 'bg-[#FFF8EB] border-[#D97706] text-amber-950 font-bold'
-                  : 'bg-[#FAF8F4] border-[#E6DFD3] text-[#1C2536] hover:bg-white'
+                  ? 'bg-[#FFF6E5] border-[#EA580C] text-[#7C2D12] font-bold'
+                  : 'bg-[#FCF8F0] border-[#EAE1D2] text-[#2B2433] hover:bg-white'
               }`}
             >
               {opt}
@@ -488,7 +473,7 @@ export function PhonicsHousesEngine({
           type="button"
           disabled={!allAssigned || selectedRule === null}
           onClick={handleCheck}
-          className="tactile-btn px-5 py-2.5 rounded-xl bg-[#D97706] border-2 border-[#92400E] border-b-4 text-white text-sm font-bold hover:bg-[#B45309] disabled:opacity-45 inline-flex items-center gap-2 cursor-pointer"
+          className="tactile-btn px-5 py-2.5 rounded-xl bg-[#EA580C] border-2 border-[#9A3412] border-b-4 text-white text-sm font-bold hover:bg-[#C2410C] disabled:opacity-45 inline-flex items-center gap-2 cursor-pointer"
         >
           <CheckCircle2 className="w-4 h-4" />
           <span>Проверить правило чтения</span>

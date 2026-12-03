@@ -64,7 +64,7 @@ export function TwoBasketsEngine({
               Слово {exercise.words.length - remainingWords.length + 1} из {exercise.words.length}{' '}
               · Как напишем правильно?
             </span>
-            <div className="inline-block px-6 py-3.5 rounded-2xl bg-white border-2 border-[#C7D2FE] font-display text-2xl font-extrabold text-[#1C2536]">
+            <div className="inline-block px-6 py-3.5 rounded-2xl bg-white border-2 border-[#C7D2FE] font-display text-2xl font-extrabold text-[#2B2433]">
               {currentCard.text}
             </div>
             <div className="flex flex-wrap justify-center gap-3">
@@ -107,7 +107,7 @@ export function TwoBasketsEngine({
                   type="button"
                   onClick={() => removeFromBasket(w.id)}
                   title="Нажми, чтобы вернуть слово"
-                  className="px-3 py-1.5 rounded-xl bg-white border-2 border-[#BAE6FD] text-xs font-bold text-[#1C2536] hover:bg-sky-50 cursor-pointer"
+                  className="px-3 py-1.5 rounded-xl bg-white border-2 border-[#BAE6FD] text-xs font-bold text-[#2B2433] hover:bg-sky-50 cursor-pointer"
                 >
                   {w.separatePreview ?? w.text}
                 </button>
@@ -127,7 +127,7 @@ export function TwoBasketsEngine({
                   type="button"
                   onClick={() => removeFromBasket(w.id)}
                   title="Нажми, чтобы вернуть слово"
-                  className="px-3 py-1.5 rounded-xl bg-white border-2 border-[#FDE68A] text-xs font-bold text-[#1C2536] hover:bg-amber-50 cursor-pointer"
+                  className="px-3 py-1.5 rounded-xl bg-white border-2 border-[#FDE68A] text-xs font-bold text-[#2B2433] hover:bg-amber-50 cursor-pointer"
                 >
                   {w.togetherPreview ?? w.text}
                 </button>
@@ -142,7 +142,7 @@ export function TwoBasketsEngine({
           allAssigned ? 'opacity-100' : 'opacity-45'
         }`}
       >
-        <p className="text-sm font-extrabold text-[#1C2536]">
+        <p className="text-sm font-extrabold text-[#2B2433]">
           {allAssigned
             ? `2. ${exercise.ruleQuestion}`
             : `2. Сначала разложи все ${exercise.words.length} слов, а потом выбери правило:`}
@@ -162,7 +162,7 @@ export function TwoBasketsEngine({
               } ${
                 selectedRule === idx
                   ? 'bg-[#F1F2FF] border-[#4F46E5] text-indigo-950 font-bold'
-                  : 'bg-[#FAF8F4] border-[#E6DFD3] text-[#1C2536] hover:bg-white'
+                  : 'bg-[#FAF8F4] border-[#E6DFD3] text-[#2B2433] hover:bg-white'
               }`}
             >
               {opt}
@@ -312,7 +312,7 @@ export function MorphemeBuilderEngine({
                   <span className="block font-mono text-lg font-extrabold text-[#4F46E5]">
                     {meta ? meta.symbol : '?'}
                   </span>
-                  <span className="block font-display text-2xl font-extrabold text-[#1C2536]">
+                  <span className="block font-display text-2xl font-extrabold text-[#2B2433]">
                     {part.text}
                   </span>
                   <span
@@ -337,7 +337,7 @@ export function MorphemeBuilderEngine({
       {/* 4 крупные кнопки выбора роли для выбранной части */}
       {selectedPart && (
         <div className="space-y-3">
-          <p className="text-sm font-extrabold text-[#1C2536]">
+          <p className="text-sm font-extrabold text-[#2B2433]">
             2. Чем является кусочек «{selectedPart.text}»?
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -351,7 +351,7 @@ export function MorphemeBuilderEngine({
                   className={`tactile-btn p-3.5 rounded-2xl border-2 border-b-4 text-left flex items-center justify-between gap-2 transition-colors cursor-pointer ${
                     isCurrent
                       ? ROLE_META[r].activeBg
-                      : 'bg-[#FAF8F4] border-[#E6DFD3] text-[#1C2536] hover:bg-white'
+                      : 'bg-[#FAF8F4] border-[#E6DFD3] text-[#2B2433] hover:bg-white'
                   }`}
                 >
                   <div>
@@ -437,7 +437,7 @@ export function CheckerTrapEngine({
         <span className="text-xs font-extrabold text-indigo-800 block mb-1">
           Нажми на слово, где спорная буква слышится чётко под ударением:
         </span>
-        <span className="font-display text-4xl font-extrabold tracking-wide text-[#1C2536]">
+        <span className="font-display text-4xl font-extrabold tracking-wide text-[#2B2433]">
           {checkedOption?.isCorrect ? exercise.targetWordFull : exercise.targetWordMasked}
         </span>
       </div>
@@ -455,7 +455,7 @@ export function CheckerTrapEngine({
                   ? opt.isCorrect
                     ? 'bg-emerald-50 border-emerald-500 text-emerald-950'
                     : 'bg-amber-50 border-amber-500 text-amber-950'
-                  : 'bg-white border-[#E6DFD3] text-[#1C2536] hover:bg-[#FAF8F4]'
+                  : 'bg-white border-[#E6DFD3] text-[#2B2433] hover:bg-[#FAF8F4]'
               }`}
             >
               <span className="font-display text-lg font-bold">{opt.word}</span>

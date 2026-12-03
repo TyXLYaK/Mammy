@@ -246,7 +246,7 @@ export interface PoeSimulatorExercise {
   engine: 'poe-simulator';
   title: string;
   prompt: string;
-  scenarioType: 'bog-ecosystem' | 'compass-sun' | 'eye-hygiene';
+  scenarioType: 'bog-ecosystem' | 'compass-sun' | 'eye-hygiene' | 'water-cycle' | 'forest-layers';
   predictionQuestion: string;
   predictionOptions: string[];
   correctPredictionIndex: number;

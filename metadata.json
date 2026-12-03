@@ -2,5 +2,5 @@
   "name": "Атлас Знаний — 3 класс РБ",
   "description": "Интерактивная образовательная среда по программе 3 класса белорусской школы с выбором героев-напарников, Growth Mindset и пошаговой лестницей помощи с ДЗ.",
   "requestFramePermissions": [],
-  "majorCapabilities": []
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

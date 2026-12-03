@@ -1,4 +1,4 @@
-import type { SkillNode } from './types';
+import type { SkillNode } from './types.ts';
 
 /**
  * Граф знаний (Knowledge Graph) для 3 класса РБ (программа adu.by)
@@ -59,6 +59,19 @@ export const KNOWLEDGE_GRAPH: SkillNode[] = [
       'Считаем количество целых квадратных сантиметров внутри фигуры и прибавляем половину количества неполных клеток (каждые 2 неполные ≈ 1 целая).',
     discoveryExample: '6 целых клеток + 4 половинки (4 : 2 = 2) = 8 см².',
   },
+  {
+    id: 'math-division-remainder-2',
+    subject: 'math',
+    grade: 3,
+    title: 'Деление с остатком в лесных задачах (23 : 4)',
+    ktpCode: 'КТП РБ · 3 кл. · Внетабличное деление (практика)',
+    prerequisites: ['math-division-remainder'],
+    engineType: 'cpa-remainder',
+    discoveryTitle: 'Проверка деления с остатком умножением',
+    discoveryRule:
+      'Чтобы проверить деление с остатком, умножаем частное на делитель и прибавляем остаток — должно получиться делимое, а остаток всегда меньше делителя!',
+    discoveryExample: '23 : 4 = 5 (ост. 3). Проверка: 5 × 4 + 3 = 23, и 3 < 4.',
+  },
 
   // РУССКИЙ ЯЗЫК (87 ч/год)
   {
@@ -99,6 +112,32 @@ export const KNOWLEDGE_GRAPH: SkillNode[] = [
     discoveryRule:
       'Проверочным может быть только родственное слово, где проверяемый гласный звук стоит строго ПОД УДАРЕНИЕМ. Однокоренное слово с безударным гласным — ловушка!',
     discoveryExample: 'с_сна → со́сны (проверочное), а «сосновый» — ловушка, там тоже безударная.',
+  },
+  {
+    id: 'rus-preposition-vs-prefix',
+    subject: 'russian',
+    grade: 3,
+    title: 'Предлог или приставка: секрет вставного слова',
+    ktpCode: 'КТП РБ · 3 кл. · Части слова и предлоги',
+    prerequisites: ['rus-morpheme-builder'],
+    engineType: 'two-baskets',
+    discoveryTitle: 'Как отличить предлог от приставки',
+    discoveryRule:
+      'Предлог — это отдельное слово, между ним и словом можно вставить другое слово (по широкой дороге). Приставка — часть слова, вставить внутрь слово нельзя (побежал), и перед глаголами предлогов не бывает!',
+    discoveryExample: 'по (лесной) дороге — предлог (раздельно), но: побежал — приставка (слитно).',
+  },
+  {
+    id: 'rus-paired-consonant-trap',
+    subject: 'russian',
+    grade: 3,
+    title: 'Парные согласные на конце слова (б/п, д/т, ж/ш)',
+    ktpCode: 'КТП РБ · 3 кл. · Орфограммы корня',
+    prerequisites: ['rus-unstressed-vowel-trap'],
+    engineType: 'checker-trap',
+    discoveryTitle: 'Как услышать хитрую парную согласную',
+    discoveryRule:
+      'Чтобы проверить парную согласную на конце слова, измени слово так, чтобы после этой согласной стоял гласный звук (один → много: дуб → дубы, сугроб → сугробы).',
+    discoveryExample: 'ду[п] → дубы (слышим чётко «б», пишем «дуб»).',
   },
 
   // БЕЛАРУСКАЯ МОВА (87 ч/год)
@@ -141,6 +180,32 @@ export const KNOWLEDGE_GRAPH: SkillNode[] = [
       'Слова «сабака» па-беларуску — мужчынскага роду (мой белы сабака). А словы-амонімы маюць іншае значэнне: «качка» — гэта утка, «трус» — кролик.',
     discoveryExample: 'моя собака (RU, ж. р.) ↔ мой сабака (BY, м. р.).',
   },
+  {
+    id: 'bel-akanne-yakanne',
+    subject: 'belarusian',
+    grade: 3,
+    title: 'Аканне і яканне: як чуем, так і пішам',
+    ktpCode: 'КТП РБ · 3 кл. · Галосныя гукі',
+    prerequisites: ['bel-u-neskladovae'],
+    engineType: 'contrastive-pair',
+    discoveryTitle: 'Правіла акання і якання',
+    discoveryRule:
+      'У беларускай мове без націску замест «о» пішацца «а» (горад, малако), а ў першым складзе перад націскам замест «е» і «ё» пішацца «я» (вясна, зямля).',
+    discoveryExample: 'молоко (RU) ↔ малако (BY), весна (RU) ↔ вясна (BY).',
+  },
+  {
+    id: 'bel-apostraf-rule',
+    subject: 'belarusian',
+    grade: 3,
+    title: 'Апостраф (’) замест рускага мяккага знака',
+    ktpCode: 'КТП РБ · 3 кл. · Раздзяляльныя знакі',
+    prerequisites: ['bel-akanne-yakanne'],
+    engineType: 'contrastive-pair',
+    discoveryTitle: 'Калі ставіцца апостраф (’)',
+    discoveryRule:
+      'У беларускай мове апостраф пішацца пасля цвёрдых зычных перад галоснымі е, ё, ю, я, і (сям’я, аб’ява, вераб’і), каб гукі не зліваліся.',
+    discoveryExample: 'семья (RU) ↔ сям’я (BY), воробьи (RU) ↔ вераб’і (BY).',
+  },
 
   // АНГЛИЙСКИЙ ЯЗЫК (105 ч/год)
   {
@@ -182,6 +247,32 @@ export const KNOWLEDGE_GRAPH: SkillNode[] = [
       'После свистящих и шипящих (-s, -ss, -sh, -ch, -x) во множественном числе добавляем -es (box → boxes). А после «can» глагол остаётся в начальной форме без «to».',
     discoveryExample: 'Two foxes can jump over three boxes.',
   },
+  {
+    id: 'eng-phonics-i-sounds',
+    subject: 'english',
+    grade: 3,
+    title: 'Домики буквы i: короткий [ɪ] и открытый [aɪ]',
+    ktpCode: 'КТП РБ · 3 кл. · Фонетика и правила чтения',
+    prerequisites: ['eng-phonics-a-sounds'],
+    engineType: 'phonics-houses',
+    discoveryTitle: 'Как читается буква «i» в закрытом и открытом слоге',
+    discoveryRule:
+      'В закрытом слоге буква «i» читается коротко [ɪ] (pig, milk, six). А если в конце слова стоит немая «e», буква «i» читается как в алфавите — [aɪ] (bike, kite, nine)!',
+    discoveryExample: 'pig [pɪg] ↔ bike [baɪk], six ↔ nine.',
+  },
+  {
+    id: 'eng-to-be-friends',
+    subject: 'english',
+    grade: 3,
+    title: 'Глаголы am / is / are: рассказ о друге и семье',
+    ktpCode: 'КТП РБ · 3 кл. · Знакомство и возраст',
+    prerequisites: ['eng-have-got-fix'],
+    engineType: 'phrase-forge',
+    discoveryTitle: 'С кем дружат am, is и are',
+    discoveryRule:
+      'Глагол «am» дружит только с «I» (I am eight). Глагол «is» — для одного человека или предмета (he / she / it / my brother is). А «are» — для множественного числа и «you» (we / they / you are).',
+    discoveryExample: 'I am nine. My little brother is seven. We are friends.',
+  },
 
   // ЧЕЛОВЕК И МИР (35 ч/год)
   {
@@ -222,6 +313,32 @@ export const KNOWLEDGE_GRAPH: SkillNode[] = [
     discoveryRule:
       'Когда книга находится ближе 25 см от глаз, мышцы хрусталика перенапрягаются. Безопасная дистанция для чтения в 3 классе — 30–35 см при достаточном освещении.',
     discoveryExample: 'Дистанция 32 см + свет слева (для правши) сохраняет остроту зрения.',
+  },
+  {
+    id: 'world-water-cycle',
+    subject: 'world',
+    grade: 3,
+    title: 'Круговорот воды: от капли до дождевого облака',
+    ktpCode: 'КТП РБ · 3 кл. · Вода в природе',
+    prerequisites: ['world-bog-ecosystem'],
+    engineType: 'poe-simulator',
+    discoveryTitle: 'Как солнце запускает путешествие воды по кругу',
+    discoveryRule:
+      'Тёплые солнечные лучи нагревают воду в озёрах и реках — она испаряется, поднимается вверх, охлаждается и собирается в облака, а затем возвращается дождём на землю.',
+    discoveryExample: 'Озеро (18–26 °C) → тёплый пар → облако → дождь питает реки и леса.',
+  },
+  {
+    id: 'world-forest-layers',
+    subject: 'world',
+    grade: 3,
+    title: 'Этажи белорусского леса: свет для черники и мха',
+    ktpCode: 'КТП РБ · 3 кл. · Лес — природное сообщество',
+    prerequisites: ['world-water-cycle'],
+    engineType: 'poe-simulator',
+    discoveryTitle: 'Почему растения в лесу живут «этажами»',
+    discoveryRule:
+      'В смешанном лесу высокие сосны и берёзы образуют верхний этаж, ниже растут кустарники (орешник, малина), а внизу в полутени — черника, папоротник и мох. Всем хватает света и влаги!',
+    discoveryExample: 'Умеренный свет под кронами (45–65%) идеален для черничника и лесных трав.',
   },
 ];
 

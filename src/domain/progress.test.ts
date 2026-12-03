@@ -36,8 +36,8 @@ test('recordExerciseAttempt never penalizes on mistake and unlocks Atlas discove
 
   const progress = getSubjectProgress(rightRes.nextState.masteredSkillIds, 'math');
   assert.equal(progress.mastered, 1);
-  assert.equal(progress.total, 4);
-  assert.equal(progress.percent, 25);
+  assert.equal(progress.total, 5);
+  assert.equal(progress.percent, 20);
 });
 
 test('Knowledge Graph prerequisite unlocking checks parent skill mastery', () => {
@@ -57,6 +57,8 @@ test('sanitizeForLLM strips emails, phones, and child names per Law RB 99-Z', ()
 
 import { EXERCISES } from './exercises';
 import { HERO_LIST } from './heroes';
+import { KNOWLEDGE_GRAPH } from './knowledgeGraph';
+import { GRAND_QUIZ_QUESTIONS } from './grandQuiz';
 
 test('deterministic homework ladder never exposes the final answer (e.g. 27) and returns 4 steps with substep check', () => {
   const ladder = buildDeterministicHomeworkLadder(
@@ -71,8 +73,20 @@ test('deterministic homework ladder never exposes the final answer (e.g. 27) and
   assert.equal(serialized.includes('27'), false);
 });
 
+test('all 25 Knowledge Graph nodes have matching exercises and Grand Quiz covers all 5 subjects', () => {
+  assert.equal(KNOWLEDGE_GRAPH.length, 25);
+  assert.equal(EXERCISES.length, 25);
+  for (const node of KNOWLEDGE_GRAPH) {
+    const match = EXERCISES.find((e) => e.skillId === node.id);
+    assert.ok(match, `Missing exercise for skill ${node.id}`);
+  }
+  assert.equal(GRAND_QUIZ_QUESTIONS.length, 15);
+  const subjects = new Set(GRAND_QUIZ_QUESTIONS.map((q) => q.subject));
+  assert.equal(subjects.size, 5);
+});
+
 test('no leftover voice/read-aloud prompts and no answer-leaking strategy hints in exercises', () => {
-  const allText = JSON.stringify({ EXERCISES, HERO_LIST }).toLowerCase();
+  const allText = JSON.stringify({ EXERCISES, HERO_LIST, GRAND_QUIZ_QUESTIONS }).toLowerCase();
   assert.equal(allText.includes('озвуч'), false);
   assert.equal(allText.includes('прочитать вслух'), false);
   assert.equal(allText.includes('читать вслух'), false);

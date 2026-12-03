@@ -1,11 +1,11 @@
 import 'dotenv/config';
 import express from 'express';
+import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { createServer as createViteServer } from 'vite';
-import type { SubjectId } from './src/domain/types';
-import { sanitizeForLLM } from './src/domain/progress';
-import { buildDeterministicHomeworkLadder } from './src/domain/homeworkTemplates';
+import type { SubjectId } from './src/domain/types.ts';
+import { sanitizeForLLM } from './src/domain/progress.ts';
+import { buildDeterministicHomeworkLadder } from './src/domain/homeworkTemplates.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -24,6 +24,19 @@ async function startServer() {
 
   app.get('/api/health', (_req, res) => {
     res.json({ status: 'ok', mode: 'deterministic-pedagogical-engine' });
+  });
+
+  const exportArchivePath = '/tmp/atlas_znaniy_project.zip';
+  app.get('/api/export-status', (_req, res) => {
+    return res.json({ available: fs.existsSync(exportArchivePath) });
+  });
+
+  app.get('/export/atlas_znaniy_project.zip', (_req, res) => {
+    if (!fs.existsSync(exportArchivePath)) {
+      return res.status(404).json({ error: 'Archive not found' });
+    }
+    res.setHeader('Content-Type', 'application/zip');
+    return res.download(exportArchivePath, 'atlas_znaniy_project.zip');
   });
 
   app.post('/api/homework-ladder', (req, res) => {
@@ -45,6 +58,7 @@ async function startServer() {
   });
 
   if (process.env.NODE_ENV !== 'production') {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',

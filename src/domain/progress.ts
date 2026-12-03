@@ -1,5 +1,5 @@
-import { KNOWLEDGE_GRAPH } from './knowledgeGraph';
-import type { AppUserState, AtlasDiscovery, HeroId, SubjectId } from './types';
+import { KNOWLEDGE_GRAPH } from './knowledgeGraph.ts';
+import type { AppUserState, AtlasDiscovery, HeroId, SubjectId } from './types.ts';
 
 export const DEFAULT_USER_STATE: AppUserState = {
   parentConsentGiven: true,
@@ -129,12 +129,15 @@ export function updateAtlasNote(
 
 /**
  * Закон РБ № 99-З: очищает текст домашнего задания от любых случайных персональных данных
- * (телефоны, email, пометки «Меня зовут ...») перед отправкой в серверный AI-маршрут.
+ * (телефоны, email, пометки «Меня зовут ...», «Мяне завуць ...») перед обработкой на сервере.
  */
 export function sanitizeForLLM(rawText: string): string {
   return rawText
     .replace(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g, '[скрыто]')
     .replace(/(\+?\d[\d\s\-()]{7,}\d)/g, '[номер]')
-    .replace(/(меня\s+зовут|я\s+учусь\s+в\s+школе)\s+[^\n,.!?]+/gi, '[ученик 3 класса]')
+    .replace(
+      /(меня\s+зовут|мяне\s+завуць|я\s+учусь\s+в\s+школе|мая\s+фамілія|моя\s+фамилия)\s+[^\n,.!?]+/gi,
+      '[ученик 3 класса]'
+    )
     .trim();
 }

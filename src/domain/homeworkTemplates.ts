@@ -1,5 +1,5 @@
-import type { HomeworkLadderResult, SubjectId } from './types';
-import { sanitizeForLLM } from './progress';
+import type { HomeworkLadderResult, SubjectId } from './types.ts';
+import { sanitizeForLLM } from './progress.ts';
 
 export interface HomeworkPreset {
   id: string;

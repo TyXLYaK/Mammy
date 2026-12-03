@@ -368,19 +368,19 @@ export function CpaRemainderEngine({
   return (
     <div className="space-y-6">
       {/* Уютный стол с банкой печенья и кнопками раздачи */}
-      <div className="p-5 rounded-3xl bg-[#FFF8EB] border-2 border-[#FDE68A] flex flex-col md:flex-row md:items-center justify-between gap-5">
+      <div className="p-5 rounded-3xl bg-[#FFF7E6] border-2 border-[#FDE68A] flex flex-col md:flex-row md:items-center justify-between gap-5">
         <div className="flex items-start gap-4">
           {/* Иллюстрированная банка */}
-          <div className="w-16 h-20 rounded-2xl border-2 border-amber-400 bg-white/90 flex flex-col items-center justify-between p-1.5 shrink-0 shadow-xs">
-            <div className="w-10 h-2 rounded-full bg-amber-700" />
-            <span className="font-mono text-lg font-extrabold text-[#1C2536] tabular-nums">
+          <div className="w-16 h-20 rounded-2xl border-2 border-amber-400 bg-white/95 flex flex-col items-center justify-between p-1.5 shrink-0 shadow-xs">
+            <div className="w-10 h-2 rounded-full bg-amber-600" />
+            <span className="font-mono text-lg font-extrabold text-[#2B2433] tabular-nums">
               {Math.max(0, remainder)}
             </span>
-            <span className="text-[10px] font-bold text-slate-500">в банке</span>
+            <span className="text-[10px] font-bold text-[#6E6578]">в банке</span>
           </div>
 
           <div className="space-y-2">
-            <span className="text-xs font-extrabold text-[#1C2536] block">
+            <span className="text-xs font-extrabold text-[#2B2433] block">
               Печенье в банке (всего было {exercise.totalItems} шт.)
             </span>
             <div className="flex flex-wrap items-center gap-1.5 min-h-8">
@@ -389,13 +389,9 @@ export function CpaRemainderEngine({
                   <CookieBiscuitSvg key={idx} size={28} />
                 ))
               ) : (
-                <span
-                  className={`text-xs font-bold ${
-                    remainder < 0 ? 'text-rose-700' : 'text-slate-600'
-                  }`}
-                >
+                <span className="text-xs font-bold text-[#5C5366]">
                   {remainder < 0
-                    ? `Ой! Не хватает ${Math.abs(remainder)} шт. — нажми «Убрать по 1»`
+                    ? `На тарелках выложено больше, чем было в банке (на ${Math.abs(remainder)} шт.)`
                     : 'В банке не осталось печений'}
                 </span>
               )}
@@ -411,7 +407,7 @@ export function CpaRemainderEngine({
               setPerPlate((v) => Math.max(0, v - 1));
               setChecked(null);
             }}
-            className="tactile-btn px-3.5 py-2.5 rounded-xl border-2 border-[#FCD34D] border-b-4 bg-white text-amber-950 text-xs font-bold disabled:opacity-40 cursor-pointer"
+            className="tactile-btn px-3.5 py-2.5 rounded-xl border-2 border-[#FCD34D] border-b-4 bg-white text-[#7C2D12] text-xs font-bold disabled:opacity-40 cursor-pointer"
           >
             Убрать по 1
           </button>
@@ -422,38 +418,36 @@ export function CpaRemainderEngine({
               setPerPlate((v) => Math.min(maxPerPlate, v + 1));
               setChecked(null);
             }}
-            className="tactile-btn px-4 py-2.5 rounded-xl bg-[#D97706] border-2 border-[#92400E] border-b-4 text-white text-xs font-bold hover:bg-[#B45309] disabled:opacity-40 cursor-pointer"
+            className="tactile-btn px-4 py-2.5 rounded-xl bg-[#EA580C] border-2 border-[#9A3412] border-b-4 text-white text-xs font-bold hover:bg-[#C2410C] disabled:opacity-40 cursor-pointer"
           >
             Положить по 1 на все тарелки
           </button>
         </div>
       </div>
 
-      {/* 5 цветных керамических тарелок на скатерти */}
-      <div className="p-4 rounded-3xl bg-[#FAF8F4] border-2 border-[#E6DFD3]">
+      {/* 5 цветных керамических тарелок на скатерти — без спойлеров цветом до проверки */}
+      <div className="p-4 rounded-3xl bg-[#FCF8F0] border-2 border-[#EAE1D2]">
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
           {Array.from({ length: exercise.divisor }).map((_, plateIdx) => (
             <div
               key={plateIdx}
-              className="p-3.5 rounded-2xl bg-white border border-[#E6DFD3] flex flex-col items-center gap-2.5"
+              className="p-3.5 rounded-2xl bg-white border border-[#EAE1D2] flex flex-col items-center gap-2.5"
             >
-              <span className="text-xs font-bold text-slate-600">Тарелка {plateIdx + 1}</span>
+              <span className="text-xs font-bold text-[#5C5366]">Тарелка {plateIdx + 1}</span>
               <div
                 className={`w-24 h-24 rounded-full border-4 flex flex-wrap items-center justify-center gap-1 p-2 shadow-inner ${
-                  remainder < 0
-                    ? 'border-rose-300 bg-rose-50'
-                    : PLATE_COLORS[plateIdx % PLATE_COLORS.length]
+                  PLATE_COLORS[plateIdx % PLATE_COLORS.length]
                 }`}
               >
                 {perPlate === 0 ? (
-                  <span className="text-[11px] font-semibold text-slate-400">пусто</span>
+                  <span className="text-[11px] font-semibold text-[#8A8094]">пусто</span>
                 ) : (
                   Array.from({ length: perPlate }).map((__, itemIdx) => (
                     <CookieBiscuitSvg key={itemIdx} size={22} />
                   ))
                 )}
               </div>
-              <span className="font-mono text-xs font-extrabold text-[#1C2536] tabular-nums">
+              <span className="font-mono text-xs font-extrabold text-[#2B2433] tabular-nums">
                 {perPlate} шт.
               </span>
             </div>
@@ -461,17 +455,19 @@ export function CpaRemainderEngine({
         </div>
       </div>
 
-      {/* Нейтральный счётчик без подсказок цветом до проверки */}
+      {/* Строго нейтральный счётчик до нажатия «Готово, проверить!» */}
       <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-        <div className="px-4 py-2.5 rounded-2xl bg-[#FAF8F4] border-2 border-[#E6DFD3] font-mono text-sm font-bold text-[#1C2536] tabular-nums">
+        <div className="px-4 py-2.5 rounded-2xl bg-[#FCF8F0] border-2 border-[#EAE1D2] font-mono text-sm font-bold text-[#2B2433] tabular-nums">
           <span>
             На тарелках: {perPlate} × {exercise.divisor} = {used}
           </span>
-          <span className="mx-2 text-slate-300" aria-hidden="true">
+          <span className="mx-2 text-[#C8BEAE]" aria-hidden="true">
             |
           </span>
-          <span className={remainder < 0 ? 'text-rose-700' : 'text-[#1C2536]'}>
-            {remainder < 0 ? `Не хватает: ${Math.abs(remainder)}` : `В банке осталось: ${remainder}`}
+          <span className="text-[#2B2433]">
+            {remainder < 0
+              ? `Не хватает: ${Math.abs(remainder)}`
+              : `В банке осталось: ${remainder}`}
           </span>
         </div>
 
@@ -519,6 +515,8 @@ export function CpaFractionsEngine({
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
   const [checked, setChecked] = useState<boolean | null>(null);
 
+  const singlePartLength = Math.round(exercise.wholeValue / exercise.partsCount);
+
   const togglePart = (idx: number) => {
     setShadedIndices((prev) =>
       prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx]
@@ -539,26 +537,26 @@ export function CpaFractionsEngine({
         ? exercise.explanation
         : !shadedOk
         ? `На ленте должно быть закрашено ровно ${exercise.selectedPartsGoal} кусочек из ${exercise.partsCount}.`
-        : 'Кусочек закрашен верно! Теперь подумай: как разделить всю длину ленты на 4 равных куска?'
+        : `Кусочек закрашен верно! Теперь подумай: как разделить всю длину ленты на ${exercise.partsCount} равных куска?`
     );
   };
 
   return (
     <div className="space-y-6">
       {/* Шаг 1: Иллюстрированная лента 24 см с линейкой */}
-      <div className="p-5 rounded-3xl bg-[#EFF8FF] border-2 border-[#BAE6FD] space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-sm font-extrabold text-sky-950">
+      <div className="p-5 rounded-3xl bg-[#E8F6FF] border-2 border-[#BAE6FD] space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-sm font-extrabold text-[#0C4A6E]">
           <span>
             Шаг 1. Нажми на {exercise.selectedPartsGoal} кусочек ленты, чтобы закрасить его:
           </span>
-          <span className="font-mono text-xs px-3 py-1 rounded-xl bg-white border border-[#BAE6FD] text-[#0284C7] tabular-nums">
+          <span className="font-mono text-xs px-3 py-1 rounded-xl bg-white border border-[#BAE6FD] text-[#2B2433] tabular-nums">
             Закрашено: {shadedIndices.length} из {exercise.partsCount}
           </span>
         </div>
 
         {/* Общая длина сверху */}
         <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs font-extrabold text-sky-900 px-1">
+          <div className="flex items-center justify-between text-xs font-extrabold text-[#0C4A6E] px-1">
             <span>|←</span>
             <span className="px-3 py-0.5 rounded-lg bg-white border border-[#BAE6FD]">
               Вся лента = {exercise.wholeValue} {exercise.unitLabel}
@@ -582,7 +580,7 @@ export function CpaFractionsEngine({
                   } ${
                     active
                       ? 'bg-[#0284C7] text-white'
-                      : 'bg-sky-50/70 text-sky-950 hover:bg-sky-100'
+                      : 'bg-sky-50/70 text-[#0C4A6E] hover:bg-sky-100'
                   }`}
                 >
                   <span className="font-mono text-base font-extrabold">
@@ -590,14 +588,18 @@ export function CpaFractionsEngine({
                   </span>
                   <span
                     className={`text-[11px] font-bold ${
-                      active ? 'text-sky-100' : 'text-slate-500'
+                      active ? 'text-sky-100' : 'text-[#5C5366]'
                     }`}
                   >
-                    {active ? (checked ? '6 см' : '? см') : 'нажми'}
+                    {active
+                      ? checked
+                        ? `${singlePartLength} ${exercise.unitLabel}`
+                        : `? ${exercise.unitLabel}`
+                      : 'нажми'}
                   </span>
                   {idx < exercise.partsCount - 1 && (
                     <Scissors
-                      className="w-3.5 h-3.5 text-sky-400 absolute -right-2 top-1.5 bg-white rounded-full p-0.5"
+                      className="w-3.5 h-3.5 text-sky-500 absolute -right-2 top-1.5 bg-white rounded-full p-0.5"
                       aria-hidden="true"
                     />
                   )}
@@ -607,8 +609,8 @@ export function CpaFractionsEngine({
           </div>
 
           {/* Деревянная линейка снизу */}
-          <div className="h-6 rounded-xl bg-[#FDE68A] border-2 border-[#D97706] px-3 flex items-center justify-between font-mono text-[11px] font-extrabold text-amber-950 tabular-nums">
-            <span>0 см</span>
+          <div className="h-6 rounded-xl bg-[#FDE68A] border-2 border-[#D97706] px-3 flex items-center justify-between font-mono text-[11px] font-extrabold text-[#7C2D12] tabular-nums">
+            <span>0 {exercise.unitLabel}</span>
             <span className="text-amber-700">|</span>
             <span className="text-amber-700">|</span>
             <span className="text-amber-700">|</span>
@@ -621,7 +623,7 @@ export function CpaFractionsEngine({
 
       {/* Шаг 2: Выбор ответа */}
       <div className="space-y-3">
-        <p className="text-sm font-extrabold text-[#1C2536]">
+        <p className="text-sm font-extrabold text-[#2B2433]">
           Шаг 2. Сколько сантиметров в этом 1 закрашенном кусочке?
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -635,8 +637,8 @@ export function CpaFractionsEngine({
               }}
               className={`tactile-btn text-left px-4 py-3.5 rounded-2xl border-2 border-b-4 text-sm font-bold transition-colors cursor-pointer ${
                 selectedOption === idx
-                  ? 'bg-[#EFF8FF] border-[#0284C7] text-sky-950'
-                  : 'bg-[#FAF8F4] border-[#E6DFD3] text-[#1C2536] hover:bg-white'
+                  ? 'bg-[#E8F6FF] border-[#0284C7] text-[#0C4A6E]'
+                  : 'bg-[#FCF8F0] border-[#EAE1D2] text-[#2B2433] hover:bg-white'
               }`}
             >
               {opt}
@@ -646,7 +648,7 @@ export function CpaFractionsEngine({
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-        <span className="text-xs font-semibold text-slate-500">
+        <span className="text-xs font-semibold text-[#6E6578]">
           {!shadedOk
             ? `Закрась ровно ${exercise.selectedPartsGoal} кусочек на ленте в Шаге 1`
             : selectedOption === null
@@ -675,17 +677,19 @@ export function CpaFractionsEngine({
         >
           <div>
             <p className="font-bold">
-              {checked ? 'Точно! Кусочек равен 6 см!' : 'Подумаем ещё разок'}
+              {checked
+                ? `Точно! Кусочек равен ${singlePartLength} ${exercise.unitLabel}!`
+                : 'Подумаем ещё разок'}
             </p>
             <p className="mt-1">
               {checked
                 ? exercise.explanation
-                : `Вся лента равна ${exercise.wholeValue} см, и её разделили на ${exercise.partsCount} равных кусочка. Какое действие нужно выбрать?`}
+                : `Вся лента равна ${exercise.wholeValue} ${exercise.unitLabel}, и её разделили на ${exercise.partsCount} равных кусочка. Какое действие нужно выбрать?`}
             </p>
           </div>
 
           {checked && exercise.comparisonFraction && (
-            <div className="p-3 rounded-xl bg-white/80 border border-emerald-200 space-y-1.5">
+            <div className="p-3 rounded-xl bg-white/85 border border-emerald-200 space-y-1.5">
               <p className="text-xs font-bold text-emerald-900">
                 Сравни на ленте: чем больше частей, тем короче каждый кусочек!
               </p>
@@ -696,10 +700,12 @@ export function CpaFractionsEngine({
                     className={`h-6 rounded-lg border text-[10px] font-mono font-bold flex items-center justify-center ${
                       idx === 0
                         ? 'bg-emerald-600 text-white border-emerald-700'
-                        : 'bg-white text-slate-500 border-emerald-200'
+                        : 'bg-white text-[#5C5366] border-emerald-200'
                     }`}
                   >
-                    1/{exercise.comparisonFraction!.denominator} (4 см)
+                    1/{exercise.comparisonFraction!.denominator} (
+                    {Math.round(exercise.wholeValue / exercise.comparisonFraction!.denominator)}{' '}
+                    {exercise.unitLabel})
                   </div>
                 ))}
               </div>
@@ -752,35 +758,35 @@ export function CpaPaletkaEngine({
       ok,
       ok
         ? exercise.explanation
-        : `Посмотри на счётчик под домиком: целых синих клеток ${actualFull}, а половинок крыши ${actualHalf} (вместе они дают ещё ${
-            actualHalf / 2
-          } целую).`
+        : `Давай пересчитаем клетки домика вместе: отметь кликом все синие целые и жёлтые половинки крыши (каждые 2 половинки складываются в 1 целую).`
     );
   };
 
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-        {/* Интерактивная палетка с домиком */}
-        <div className="p-5 rounded-3xl bg-[#EFF8FF] border-2 border-[#BAE6FD] flex flex-col items-center gap-3">
-          <span className="text-xs font-extrabold text-sky-950 text-center">
+        {/* Интерактивная палетка с иллюстрированным домиком */}
+        <div className="p-5 rounded-3xl bg-[#E8F6FF] border-2 border-[#BAE6FD] flex flex-col items-center gap-3">
+          <span className="text-xs font-extrabold text-[#0C4A6E] text-center">
             1. Покликай по всем цветным клеткам домика, чтобы посчитать их:
           </span>
           <div
-            className="grid gap-1.5 bg-sky-200/70 p-2 rounded-2xl border-2 border-[#7DD3FC]"
+            className="grid gap-1.5 bg-sky-200/80 p-2.5 rounded-2xl border-2 border-[#7DD3FC]"
             style={{ gridTemplateColumns: `repeat(${exercise.cols}, 54px)` }}
-            aria-label="Интерактивная палетка"
+            aria-label="Интерактивная палетка с домиком"
           >
             {exercise.cells.flatMap((row, rIdx) =>
               row.map((val, cIdx) => {
                 const key = `${rIdx}-${cIdx}`;
                 const isMarked = markedKeys.includes(key);
                 const markNumber = markedKeys.indexOf(key) + 1;
+                const isWindowCell = rIdx === 1 && cIdx === 2;
+                const isDoorCell = rIdx === 2 && cIdx === 2;
                 const cellLabel =
                   val === 1
                     ? `Клетка ${rIdx + 1}-${cIdx + 1}: целая`
                     : val === 0.5
-                    ? `Клетка ${rIdx + 1}-${cIdx + 1}: половинка`
+                    ? `Клетка ${rIdx + 1}-${cIdx + 1}: половинка крыши`
                     : `Клетка ${rIdx + 1}-${cIdx + 1}: небо или трава`;
                 return (
                   <button
@@ -791,26 +797,33 @@ export function CpaPaletkaEngine({
                     disabled={val === 0}
                     onClick={() => toggleCell(rIdx, cIdx)}
                     className={`w-[54px] h-[54px] relative flex items-center justify-center rounded-lg overflow-hidden ${
-                      rIdx === exercise.rows - 1 ? 'bg-emerald-200/70' : 'bg-white'
+                      rIdx === exercise.rows - 1 ? 'bg-emerald-200/85' : 'bg-[#FFFDF9]'
                     } ${
-                      val > 0 ? 'cursor-pointer hover:ring-2 hover:ring-sky-600' : 'cursor-default'
+                      val > 0 ? 'cursor-pointer hover:ring-2 hover:ring-[#0284C7]' : 'cursor-default'
                     }`}
                   >
                     {val === 1 && (
                       <div
-                        className={`w-full h-full transition-colors ${
+                        className={`w-full h-full transition-colors relative ${
                           isMarked
                             ? 'bg-[#0284C7]'
                             : rIdx === 0
                             ? 'bg-amber-400'
-                            : 'bg-sky-400/80'
+                            : 'bg-sky-400/85'
                         }`}
-                      />
+                      >
+                        {isWindowCell && !isMarked && (
+                          <div className="absolute inset-2.5 rounded-sm bg-[#FEF3C7] border-2 border-[#0369A1]/50" />
+                        )}
+                        {isDoorCell && !isMarked && (
+                          <div className="absolute bottom-0 left-3.5 right-3.5 top-2.5 rounded-t-md bg-[#F59E0B]/80 border-t-2 border-x-2 border-[#92400E]/40" />
+                        )}
+                      </div>
                     )}
                     {val === 0.5 && (
                       <div
                         className={`w-full h-full transition-colors ${
-                          isMarked ? 'bg-[#D97706]' : 'bg-amber-300'
+                          isMarked ? 'bg-[#EA580C]' : 'bg-amber-300'
                         }`}
                         style={{
                           clipPath:
@@ -830,21 +843,26 @@ export function CpaPaletkaEngine({
               })
             )}
           </div>
-          <div className="px-3.5 py-2 rounded-xl bg-white border border-[#BAE6FD] text-xs font-mono font-bold text-[#1C2536] tabular-nums">
+          <div className="px-3.5 py-2 rounded-xl bg-white border border-[#BAE6FD] text-xs font-mono font-bold text-[#2B2433] tabular-nums">
             Отмечено: {markedFull} целых + {markedHalf} половинок
           </div>
         </div>
 
-        {/* Выбор итоговой площади карточками */}
+        {/* Выбор итоговой площади карточками (без формулы-спойлера до проверки) */}
         <div className="space-y-4">
-          <div className="p-4 rounded-2xl bg-[#FFF8EB] border-2 border-[#FDE68A] text-xs font-bold text-amber-950 space-y-1">
-            <p>Подсказка: 2 жёлтые половинки крыши = 1 целая клетка!</p>
-            <p className="font-mono text-amber-900">
-              Площадь = Целые + (Половинки : 2)
-            </p>
+          <div className="p-3.5 rounded-2xl bg-[#FCF8F0] border-2 border-[#EAE1D2] text-xs font-semibold text-[#5C5366] flex flex-wrap items-center gap-3">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-3.5 h-3.5 rounded-xs bg-sky-400 inline-block" />
+              <span>1 целая клетка = 1 см²</span>
+            </span>
+            <span aria-hidden="true">·</span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-3.5 h-3.5 rounded-xs bg-amber-300 inline-block" />
+              <span>2 половинки крыши = 1 целая</span>
+            </span>
           </div>
 
-          <p className="text-sm font-extrabold text-[#1C2536]">
+          <p className="text-sm font-extrabold text-[#2B2433]">
             2. Какая площадь у всего домика? Выбери карточку:
           </p>
           <div className="grid grid-cols-2 gap-3">
@@ -859,7 +877,7 @@ export function CpaPaletkaEngine({
                 className={`tactile-btn py-4 px-4 rounded-2xl border-2 border-b-4 font-mono text-lg font-extrabold cursor-pointer transition-colors ${
                   selectedArea === area
                     ? 'bg-[#0284C7] text-white border-[#075985]'
-                    : 'bg-white text-[#1C2536] border-[#E6DFD3] hover:bg-[#FAF8F4]'
+                    : 'bg-white text-[#2B2433] border-[#EAE1D2] hover:bg-[#FCF8F0]'
                 }`}
               >
                 {area} см²
